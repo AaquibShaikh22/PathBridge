@@ -1,0 +1,13 @@
+{
+  "name": "pathbridge-ai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Student opportunity platform with SQLite-backed authentication and account state",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

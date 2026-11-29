@@ -1,7 +1,7 @@
 # PathBridge AI
 
-PathBridge AI is a front-end opportunity-success demo for students. It helps
-users discover sample opportunities, analyze readiness gaps, understand
+PathBridge AI is an opportunity-success workspace for students. It helps
+users discover verified opportunities, analyze readiness gaps, understand
 application notices, identify possible scam indicators, track application
 progress, and prepare requests for human support.
 
@@ -19,23 +19,25 @@ opportunity discovery into practical, understandable next steps.
 
 | Student need | PathBridge feature | Result |
 |---|---|---|
-| Discover suitable opportunities | Opportunity Explorer | Search, filter, save, and track sample opportunities |
+| Discover suitable opportunities | Opportunity Explorer | Browse, save, and track sourced official opportunities |
 | Understand readiness | Gap Analyzer | Receive an explainable readiness score and missing-item checklist |
-| Decode application notices | Application Doctor | Extract likely rules, documents, and dates |
+| Decode application notices | Application Notice Assistant | Extract likely rules, documents, and dates |
 | Avoid suspicious offers | Scam Shield | Identify common warning phrases and safer verification actions |
 | Stay organized | Success Journey | Track application actions and document preparation |
 | Find human help | Support Network | Prepare clear requests for mentors and institutions |
-| Protect personal data | Local profile and browser storage | Keep demo data in the user's browser |
+| Protect personal data | Account controls and browser cache | Keep account data under user control |
 
 ## Live Demo
 
-No deployment URL is currently configured. Deploy the project root as a static
-website using GitHub Pages, Netlify, or Vercel, then add the public URL here.
+No deployment URL is currently configured. The app requires a Node.js server
+and persistent storage; a static-only host is not sufficient.
 
-## Demo Credentials
+## Accounts
 
-No account or login is required. Open `index.html`, create a local profile, and
-use the demo features immediately.
+Students create their own accounts from the sign-in page. No demo accounts are
+created. Configure `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` to
+provision the first administrator; set these values through environment
+variables or the hosting provider's secret manager.
 
 ## Screenshots
 
@@ -59,11 +61,11 @@ Example Markdown:
 
 ## Features
 
-- **Opportunity Explorer** - Search and filter sample opportunities by
+- **Opportunity Explorer** - Search and filter currently verified listings by
   keyword, type, study level, and deadline.
 - **Opportunity Gap Analyzer** - Compare study level, skills, and documents
-  against an opportunity's sample criteria.
-- **Application Doctor** - Extract eligibility phrases, documents, and dates
+  only when an official opportunity notice publishes comparable criteria.
+- **Application Notice Assistant** - Extract eligibility phrases, documents, and dates
   from pasted notice text.
 - **Scam Shield** - Check messages for common red flags and receive safer
   verification steps.
@@ -72,35 +74,60 @@ Example Markdown:
 - **First-Generation Mode** - Enable guided, plain-language support.
 - **Support Network** - Prepare copyable requests for placement cells,
   community partners, alumni, peers, and mentors.
-- **Student Profile** - Store consent-gated profile details in the browser.
-- **Local Persistence** - Save progress and application data using
-  `localStorage`.
+- **Student Profile** - Store consent-gated profile details with the account.
+- **Account Persistence** - Save progress and application data to the
+  signed-in user's server state.
 
 ## Run the Project
 
-No package installation or account is required.
-
-1. Open the project folder.
-2. Open `index.html` in Chrome, Edge, Firefox, or another modern browser.
-3. Create a profile and begin using the available modules.
-
-The application can also be served with a local static server:
+No npm packages are required. Node.js 22.5 or newer is required for built-in
+SQLite support.
 
 ```powershell
-python -m http.server 8000
+cd "C:\Users\My Laptop\Documents\PathBridge_AI_\PathBridge_AI_Hackathon"
+node server.js
 ```
 
-Then visit `http://localhost:8000`.
+Open `http://127.0.0.1:8000`.
 
-## Quick Demo Walkthrough
+The backend serves the frontend, stores accounts, per-user state, and hashed
+sessions in `data/pathbridge.sqlite`, hashes passwords with Node `crypto.scrypt`,
+and uses HTTP-only session cookies. Existing `data/users.json` and
+`data/states.json` files are migrated when the server starts. No demo users
+or credentials are provisioned.
 
-1. Open the student profile and save a profile.
-2. Search or save an opportunity in the Explorer.
-3. Run the Gap Analyzer and review the suggested next actions.
-4. Use the sample notice in Application Doctor and inspect the generated
-   checklist.
-5. Paste a suspicious offer into Scam Shield.
-6. Complete steps in Success Journey and prepare a support request.
+## Production Configuration
+
+Deploy this as a Node.js service, not a static site. Configure:
+
+- `NODE_ENV=production`
+- `HOST=0.0.0.0`
+- `PORT` to the port provided by the host
+- `DATA_DIR` to a persistent mounted volume
+- `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` to provision the first
+  administrator (password must be at least 12 characters)
+
+Set credentials in the hosting provider's secret manager, never in source
+control. Production mode enables secure session cookies. Keep database backups
+and apply rate limiting at the hosting proxy.
+The initial administrator is only created if its configured email does not
+already exist.
+
+## Quick Walkthrough
+
+1. Register a student account and complete the profile.
+2. Open the current verified listing and review its official terms.
+3. Paste an official notice into Application Notice Assistant.
+4. Paste a suspicious offer into Scam Shield.
+5. Complete steps in Success Journey and prepare a support request.
+
+## Listing Sources and Verification
+
+The current active listing is the Dr B. R. Ambedkar Quiz 2026 on MyGov. The
+record includes its organizer, purpose, eligibility, languages, quiz format,
+required participant information, certificate, source URL, and checked date.
+Expired listings are hidden. Other categories are not filled with invented
+entries; add them only after their official calls and terms are verified.
 
 ## Testing
 
@@ -113,7 +140,7 @@ this focused browser checklist:
 | Responsive layout | Sidebar, cards, forms, and dialogs work on desktop and mobile widths |
 | Opportunity Explorer | Search, all filters, deadline sorting, save, and unsave work |
 | Gap Analyzer | Different opportunities and profile inputs produce updated scores |
-| Application Doctor | Sample and custom notice text generate text, dates, and document checklists |
+| Application Notice Assistant | Official notice text produces extracted dates, conditions, and document checklist |
 | Scam Shield | Guaranteed-payment and credential messages trigger appropriate caution states |
 | Success Journey | Completing and resetting actions updates percentages and checkmarks |
 | Profile | Consent is required, profile data persists, and clear-data resets state |
@@ -133,8 +160,9 @@ node --check "$env:TEMP\pathbridge-script.js"
 
 - **Explainable decisions:** Scores and extracted items are based on visible
   inputs and rules rather than an opaque prediction.
-- **Privacy-first demo:** Personal and progress data remain in the browser.
-- **Low setup cost:** No installation, account, backend, or API key is needed.
+- **Privacy-conscious prototype:** Personal and progress data are stored by
+  account on the Node server, with a browser copy for convenience.
+- **Low setup cost:** No frontend build step or external AI API key is needed.
 - **Student-focused guidance:** The interface turns opportunities into small,
   actionable steps.
 - **Honest AI boundaries:** The README clearly distinguishes the prototype from
@@ -145,10 +173,12 @@ node --check "$env:TEMP\pathbridge-script.js"
 - HTML5
 - CSS3
 - Vanilla JavaScript
-- Browser `localStorage`
+- Node.js HTTP backend
+- SQLite database
+- Browser `localStorage` convenience copy
 
-The project is contained primarily in `index.html` and does not require a
-backend or build system.
+The project is contained primarily in `index.html` and uses a dependency-free
+Node.js backend for authentication and account persistence.
 
 ## Architecture
 
@@ -156,19 +186,26 @@ backend or build system.
 Browser
   |-- HTML and CSS render the interface
   |-- JavaScript manages navigation and feature logic
-  |-- Demo opportunity records are stored in memory
-  |-- localStorage persists profile and progress data
+  |-- Active verified opportunities load from the backend API
+  |-- localStorage provides a browser convenience copy
   `-- Browser clipboard API supports copy-to-clipboard actions
+Server
+  |-- HTTP-only session cookies authenticate users
+  |-- SQLite `users` table stores hashed account credentials
+  |-- SQLite `sessions` table stores expiring hashes of session tokens
+  |-- SQLite `opportunities` table stores source-linked records and verification dates
+  `-- SQLite `user_states` table stores each user's profile and progress
 ```
 
-The application runs entirely on the client. Search and filtering, gap
-analysis, notice extraction, and scam-pattern checks use deterministic
-JavaScript logic; no server or external AI API is required.
+Search and filtering, gap analysis, notice extraction, and scam-pattern checks
+run in the browser. Authentication and account state run through the Node
+server; no external database or AI API is required.
 
 ## Data and Privacy
 
-Profile and progress data are stored only in the current browser. No account,
-cloud database, server upload, or external AI service is connected.
+Profile and progress data are stored against the signed-in account in
+`data/pathbridge.sqlite`. The browser also keeps a local convenience copy. No
+external database or AI service is connected.
 
 Avoid entering passwords, banking details, identity numbers, or other sensitive
 information.
@@ -180,16 +217,16 @@ saved data.
 
 - Analysis uses local JavaScript and rule-based pattern matching, not a live AI
   model.
-- Opportunity records are fictional demonstration data and are not live,
-  verified listings.
+- Opportunity records are manually verified and can become stale; always
+  recheck the linked official source.
 - The Gap Analyzer is an explainable prototype checklist, not an official
   eligibility decision or selection prediction.
-- Application Doctor is a text-pattern aid and may miss, misread, or misclassify
+- Application Notice Assistant is a text-pattern aid and may miss, misread, or misclassify
   notice conditions.
 - Scam Shield is a keyword warning aid, not a fraud detector or authenticity
   guarantee.
-- The demo has no backend, authentication, cloud sync, notification system,
-  real mentor accounts, or document upload service.
+- The prototype has no external notification system, real mentor accounts, or
+  document upload service.
 - Users must verify dates, eligibility, source URLs, fees, and application
   instructions against the official provider.
 
