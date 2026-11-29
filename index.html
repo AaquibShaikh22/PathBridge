@@ -1,0 +1,2263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#080d22" />
+    <meta
+      name="description"
+      content="PathBridge AI helps students discover opportunities, analyze readiness, understand notices and track applications."
+    />
+    <meta property="og:title" content="PathBridge AI" />
+    <meta
+      property="og:description"
+      content="A guided opportunity-success workspace for students."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="favicon.svg"
+    />
+    <title>PathBridge AI</title>
+    <!--
+      ===========================================
+      GLOBAL STYLES
+      ===========================================
+    -->
+    <style>
+      /* External fonts used by the interface and branded headings. */
+      @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+      /* Theme palette shared across cards, controls, status states and accents. */
+      :root {
+        --bg: #080d22;
+        --p: #111b36;
+        --p2: #172344;
+        --line: #2b3b60;
+        --t: #edf3ff;
+        --m: #9aabca;
+        --b: #6c8cff;
+        --c: #4ce0d0;
+        --g: #55d6a0;
+        --y: #ffd477;
+        --r: #ff8792;
+      }
+
+      /* Global reset and base page typography. */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 80% -10%, #1b2e5b, transparent 42%),
+          var(--bg);
+        color: var(--t);
+        font:
+          14px "DM Sans",
+          sans-serif;
+      }
+      h1,
+      h2,
+      h3,
+      .brand {
+        font-family: "Space Grotesk";
+      }
+      h1 {
+        font-size: 31px;
+        letter-spacing: -1px;
+        margin: 7px 0;
+      }
+      h2 {
+        font-size: 19px;
+        margin: 0 0 9px;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 0;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+
+      /* Keep keyboard focus visible across controls and navigation. */
+      :focus-visible {
+        outline: 3px solid #79eadc;
+        outline-offset: 3px;
+      }
+
+      /* Shared text utilities. */
+      .muted,
+      .tiny {
+        color: var(--m);
+      }
+      .tiny {
+        font-size: 11px;
+      }
+
+      /* Fixed left navigation and brand panel. */
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 245px;
+        background: #0b122b;
+        border-right: 1px solid var(--line);
+        padding: 22px 14px;
+        display: flex;
+        flex-direction: column;
+        z-index: 5;
+      }
+      .brand {
+        font-size: 20px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 10px 25px;
+      }
+      .logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 13px;
+        background: linear-gradient(135deg, var(--c), var(--b));
+        color: #081329;
+        display: grid;
+        place-items: center;
+      }
+      .brand small {
+        display: block;
+        font: 9px "DM Sans";
+        color: var(--m);
+        letter-spacing: 1px;
+      }
+      .navlabel {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        color: #7183aa;
+        padding: 12px;
+      }
+      .nav button {
+        width: 100%;
+        border: 0;
+        background: none;
+        color: #b3c0dc;
+        padding: 11px 12px;
+        text-align: left;
+        border-radius: 10px;
+        margin: 2px 0;
+        font-weight: 600;
+      }
+      .nav button.active,
+      .nav button:hover {
+        background: #243967;
+        color: white;
+      }
+      .nav button span {
+        display: inline-block;
+        width: 25px;
+        color: var(--c);
+      }
+      .sidefoot {
+        margin-top: auto;
+        border-top: 1px solid var(--line);
+        padding: 15px 10px;
+        color: #8192b4;
+        font-size: 11px;
+        line-height: 1.7;
+      }
+
+      /* Main application shell and top toolbar. */
+      .main {
+        margin-left: 245px;
+      }
+      .top {
+        height: 66px;
+        position: sticky;
+        top: 0;
+        background: #0b122be8;
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 28px;
+        z-index: 4;
+      }
+      .topright {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .pill {
+        font-size: 10px;
+        border: 1px solid #34466d;
+        padding: 7px 10px;
+        border-radius: 25px;
+        color: #c5d2ec;
+      }
+      .avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--b), var(--c));
+        color: #07152b;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+      }
+      .hamb {
+        display: none;
+        background: none;
+        border: 0;
+        color: white;
+        font-size: 22px;
+      }
+
+      /* Page container and page visibility. */
+      .content {
+        max-width: 1400px;
+        margin: auto;
+        padding: 28px;
+      }
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
+      }
+      .eyebrow {
+        color: var(--c);
+        font-size: 10px;
+        letter-spacing: 1.7px;
+        font-weight: 800;
+      }
+      .head {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        align-items: flex-start;
+        margin-bottom: 20px;
+      }
+      .head p {
+        margin: 4px 0;
+        color: var(--m);
+      }
+
+      /* Primary, secondary and status-style action buttons. */
+      .btn {
+        border: 0;
+        border-radius: 10px;
+        padding: 11px 15px;
+        background: linear-gradient(110deg, #6385ff, #896df7);
+        color: white;
+        font-weight: 700;
+        box-shadow: 0 6px 20px #526cff25;
+      }
+      .btn:hover {
+        filter: brightness(1.1);
+      }
+      .btn.ghost {
+        background: #172344;
+        border: 1px solid #35466c;
+        box-shadow: none;
+        color: #dce7ff;
+      }
+      .btn.teal {
+        background: linear-gradient(110deg, #20aa9d, var(--c));
+        color: #092038;
+      }
+      .btn.sm {
+        font-size: 11px;
+        padding: 8px 11px;
+      }
+      .btn.red {
+        background: #492533;
+        color: #ffb7bf;
+      }
+
+      /* Reusable grid, card and dashboard components. */
+      .grid {
+        display: grid;
+        gap: 14px;
+      }
+      .stats {
+        grid-template-columns: repeat(4, 1fr);
+        margin-bottom: 16px;
+      }
+      .card {
+        background: linear-gradient(145deg, #121e3b, #10182f);
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        padding: 18px;
+        box-shadow: 0 12px 30px #0002;
+      }
+      .stat {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .stat label {
+        color: var(--m);
+        font-size: 11px;
+      }
+      .stat strong {
+        display: block;
+        font: 700 27px "Space Grotesk";
+        margin: 6px 0;
+      }
+      .icon {
+        height: 39px;
+        width: 39px;
+        border-radius: 12px;
+        background: #23365f;
+        color: var(--c);
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+      }
+
+      /* Command-centre hero and feature cards. */
+      .hero {
+        background: linear-gradient(110deg, #192b5a, #4353a0 58%, #267080);
+        border: 1px solid #5268b5;
+        border-radius: 20px;
+        padding: 25px 27px;
+        margin-bottom: 17px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+      }
+      .hero h2 {
+        font-size: 25px;
+        max-width: 650px;
+      }
+      .hero p {
+        color: #d7e2ff;
+        max-width: 610px;
+      }
+      .hero .btn {
+        background: #eaffff;
+        color: #11213b;
+        box-shadow: none;
+      }
+      .features {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .feature {
+        min-height: 153px;
+      }
+      .feature .fi {
+        font-size: 23px;
+        margin-bottom: 12px;
+      }
+      .feature p {
+        color: var(--m);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      /* Opportunity cards and metadata labels. */
+      .two {
+        grid-template-columns: 1.2fr 0.9fr;
+      }
+      .opps {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .opp {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+      .ophead,
+      .opfoot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .opfoot {
+        border-top: 1px solid var(--line);
+        padding-top: 11px;
+        margin-top: auto;
+      }
+      .tag {
+        font-size: 10px;
+        padding: 5px 9px;
+        border-radius: 20px;
+        background: #29385e;
+        color: #c4d5ff;
+        font-weight: 800;
+      }
+      .tag.cyan {
+        background: #17424c;
+        color: #8cf2e5;
+      }
+      .tag.gold {
+        background: #4b3c25;
+        color: #ffdf9b;
+      }
+      .oppdesc {
+        font-size: 12px;
+        color: #aab9d2;
+        min-height: 35px;
+      }
+      .metas {
+        font-size: 11px;
+        color: var(--m);
+        display: flex;
+        gap: 12px;
+      }
+      .reward {
+        font-weight: 800;
+        color: #a6f0dc;
+      }
+
+      /* Section headings and search/filter toolbar. */
+      .sectionhead {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 21px 0 12px;
+      }
+      .sectionhead h2 {
+        margin: 0;
+      }
+      .toolbar {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin: 14px 0;
+      }
+      .field,
+      input,
+      select,
+      textarea {
+        background: #0b1530;
+        color: var(--t);
+        border: 1px solid #304166;
+        border-radius: 10px;
+        padding: 11px 12px;
+        outline: none;
+      }
+      .field:focus,
+      input:focus,
+      textarea:focus,
+      select:focus {
+        border-color: var(--b);
+      }
+      .search {
+        flex: 1;
+        min-width: 200px;
+      }
+
+      /* Analyzer layouts and reusable form groups. */
+      .cols {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+      .formgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .group {
+        display: grid;
+        gap: 6px;
+      }
+      .group label {
+        font-size: 11px;
+        color: #b9c7e0;
+        font-weight: 700;
+      }
+      .group input,
+      .group select,
+      .group textarea {
+        width: 100%;
+      }
+      .full {
+        grid-column: 1/-1;
+      }
+      .paneltitle {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+      .paneltitle .icon {
+        flex-shrink: 0;
+      }
+
+      /* Dynamic results, progress and checklist presentation. */
+      .result {
+        background: #0b142c;
+        border: 1px solid #30436b;
+        border-radius: 13px;
+        padding: 15px;
+        margin-top: 14px;
+      }
+      .score {
+        font: 700 28px "Space Grotesk";
+        color: var(--c);
+      }
+      .bar {
+        height: 8px;
+        background: #273657;
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 9px 0;
+      }
+      .bar span {
+        height: 100%;
+        display: block;
+        background: linear-gradient(90deg, var(--c), var(--b));
+      }
+      .check {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 10px 0;
+        border-bottom: 1px solid #293858;
+        font-size: 12px;
+      }
+      .check input {
+        accent-color: var(--b);
+        margin-top: 3px;
+      }
+      .check.done span {
+        text-decoration: line-through;
+        color: #7585a5;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 11px 0;
+        border-bottom: 1px solid #293858;
+      }
+      .row:last-child {
+        border: 0;
+      }
+      .mini {
+        height: 35px;
+        width: 35px;
+        border-radius: 11px;
+        background: #22365e;
+        display: grid;
+        place-items: center;
+        color: var(--c);
+      }
+      .row strong {
+        display: block;
+        font-size: 12px;
+      }
+      .row small {
+        font-size: 10px;
+        color: var(--m);
+      }
+      .mutedbox {
+        background: #0b152e;
+        border: 1px solid #2c3e64;
+        border-radius: 12px;
+        padding: 12px;
+        color: #afbed8;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .risk {
+        padding: 12px;
+        border: 1px solid #46516b;
+        border-radius: 12px;
+        margin: 9px 0;
+        background: #111e39;
+      }
+      .risk.high {
+        border-color: #824554;
+        background: #321d2b;
+      }
+      .risk.medium {
+        border-color: #80693b;
+        background: #332e20;
+      }
+      .risk.low {
+        border-color: #286a5c;
+        background: #142f32;
+      }
+
+      /* Temporary notifications and shared details dialog. */
+      .toast {
+        display: none;
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #eaffff;
+        color: #10213b;
+        padding: 13px 17px;
+        border-radius: 11px;
+        z-index: 20;
+        font-weight: 700;
+        box-shadow: 0 10px 30px #0008;
+      }
+      .modalback {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #020716d9;
+        z-index: 10;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .modal {
+        width: min(600px, 100%);
+        max-height: 85vh;
+        overflow: auto;
+        background: #111d39;
+        border: 1px solid #3a4d76;
+        border-radius: 18px;
+        padding: 22px;
+      }
+      .modalhead {
+        display: flex;
+        justify-content: space-between;
+      }
+      .x {
+        border: 0;
+        background: none;
+        color: white;
+        font-size: 24px;
+      }
+      .foot {
+        font-size: 10px;
+        color: #8293b5;
+        line-height: 1.6;
+        margin-top: 15px;
+      }
+      .empty {
+        text-align: center;
+        padding: 25px;
+        color: var(--m);
+      }
+
+      /* Tablet and mobile responsive overrides. */
+      @media (max-width: 1050px) {
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .opps,
+        .features {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 760px) {
+        .sidebar {
+          transform: translateX(-105%);
+          transition: 0.25s;
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .main {
+          margin-left: 0;
+        }
+        .hamb {
+          display: block;
+        }
+        .top {
+          padding: 0 14px;
+        }
+        .content {
+          padding: 22px 14px;
+        }
+        .head {
+          display: block;
+        }
+        .head > .btn {
+          margin-top: 12px;
+        }
+        .hero {
+          display: block;
+          padding: 22px;
+        }
+        .hero .btn {
+          margin-top: 8px;
+        }
+        .two,
+        .cols {
+          grid-template-columns: 1fr;
+        }
+        .features,
+        .opps {
+          grid-template-columns: 1fr;
+        }
+        .formgrid {
+          grid-template-columns: 1fr;
+        }
+        .full {
+          grid-column: auto;
+        }
+        .top .pill {
+          display: none;
+        }
+      }
+
+      @media print {
+        .sidebar,
+        .top,
+        .hamb,
+        .toast,
+        .modalback,
+        .btn,
+        nav {
+          display: none !important;
+        }
+        .main {
+          margin: 0;
+        }
+        .content {
+          max-width: none;
+          padding: 0;
+        }
+        body {
+          background: white;
+          color: #111;
+        }
+        .card,
+        .result,
+        .mutedbox,
+        .hero {
+          break-inside: avoid;
+          border-color: #aaa;
+          background: white;
+          color: #111;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- LEFT NAVIGATION AND BRAND -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="logo">↗</div>
+        <div>PathBridge AI<small>OPPORTUNITY SUCCESS PLATFORM</small></div>
+      </div>
+      <div class="navlabel">YOUR WORKSPACE</div>
+      <nav class="nav">
+        <button class="active" data-page="home">
+          <span>⌂</span>Command centre</button
+        ><button data-page="explore"><span>✧</span>Opportunity explorer</button
+        ><button data-page="gap"><span>◈</span>Gap analyzer</button
+        ><button data-page="doctor"><span>▤</span>Application doctor</button
+        ><button data-page="shield"><span>⬡</span>Scam shield</button
+        ><button data-page="journey"><span>⌁</span>Success journey</button
+        ><button data-page="support"><span>♧</span>Support network</button>
+      </nav>
+      <div class="navlabel">PERSONAL</div>
+      <nav class="nav">
+        <button data-page="profile"><span>◎</span>Student profile</button>
+      </nav>
+      <div class="sidefoot">
+        ✦ Built for students who deserve access.<br />PathBridge 2.0<br />Your
+        demo data stays in this browser.
+      </div>
+    </aside>
+    <!-- MAIN APPLICATION AREA -->
+    <main class="main">
+      <!-- TOP TOOLBAR -->
+      <header class="top">
+        <div style="display: flex; gap: 12px; align-items: center">
+          <button class="hamb" id="hamb" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">☰</button
+          ><b id="pageLabel">Command centre</b>
+        </div>
+        <div class="topright">
+          <button class="pill" id="modeToggle">
+            ◉ First-Generation Mode: OFF</button
+          ><span class="pill">✦ AI ASSIST</span>
+          <div class="avatar" id="avatar">S</div>
+        </div>
+      </header>
+      <div class="content">
+        <!-- COMMAND CENTRE PAGE -->
+        <section class="page active" id="home">
+          <div class="head">
+            <div>
+              <div class="eyebrow">YOUR OPPORTUNITY COMMAND CENTRE</div>
+              <h1>Good day, <span id="welcomeName">Student</span> ✦</h1>
+              <p class="muted">
+                Your next step matters. Let's turn possibilities into
+                applications.
+              </p>
+            </div>
+            <button class="btn" onclick="go('explore')">
+              Find my next opportunity →
+            </button>
+          </div>
+          <div class="grid stats">
+            <div class="card stat">
+              <div>
+                <label>Potential matches</label><strong id="sMatches">6</strong
+                ><span class="tiny">Sample opportunities</span>
+              </div>
+              <div class="icon">✧</div>
+            </div>
+            <div class="card stat">
+              <div>
+                <label>Saved opportunities</label><strong id="sSaved">0</strong
+                ><span class="tiny">Your shortlist</span>
+              </div>
+              <div class="icon">♡</div>
+            </div>
+            <div class="card stat">
+              <div>
+                <label>Applications in motion</label
+                ><strong id="sApps">0</strong
+                ><span class="tiny">Tracked by you</span>
+              </div>
+              <div class="icon">↗</div>
+            </div>
+            <div class="card stat">
+              <div>
+                <label>Journey steps done</label><strong id="sSteps">0%</strong
+                ><span class="tiny">Build momentum</span>
+              </div>
+              <div class="icon">✓</div>
+            </div>
+          </div>
+          <!-- Application tracker summary, rendered from locally saved application records. -->
+          <div class="sectionhead">
+            <h2>Application tracker</h2>
+            <button class="btn ghost sm" onclick="go('explore')">Add opportunity</button>
+          </div>
+          <div class="card" id="appTracker">
+            <div class="empty">No applications in motion.</div>
+          </div>
+          <div class="hero">
+            <div>
+              <div class="eyebrow">MORE THAN A LIST OF LINKS</div>
+              <h2>
+                We don't just show you the door. We help you get ready to walk
+                through it.
+              </h2>
+              <p>
+                Understand the rules, find your gaps, prepare your application
+                and get human support — one guided journey.
+              </p>
+              <button class="btn" onclick="go('gap')">
+                Analyze my opportunity gaps →
+              </button>
+            </div>
+            <div style="font-size: 70px; color: #dfffff">✧</div>
+          </div>
+          <div class="grid features">
+            <!-- Feature navigation: each card links to a guided application tool. -->
+            <div class="card feature">
+              <div class="fi">◈</div>
+              <h3>Opportunity Gap Analyzer</h3>
+              <p>
+                See why an opportunity may fit, what's missing and how to close
+                the gap.
+              </p>
+              <button class="btn ghost sm" onclick="go('gap')">
+                Analyze gaps
+              </button>
+            </div>
+            <div class="card feature">
+              <div class="fi">▤</div>
+              <h3>AI Application Doctor</h3>
+              <p>
+                Turn a confusing notice into plain-language rules, dates and a
+                checklist.
+              </p>
+              <button class="btn ghost sm" onclick="go('doctor')">
+                Read a notice
+              </button>
+            </div>
+            <div class="card feature">
+              <div class="fi">⬡</div>
+              <h3>Opportunity Scam Shield</h3>
+              <p>
+                Spot common red flags before sharing money or personal
+                information.
+              </p>
+              <button class="btn ghost sm" onclick="go('shield')">
+                Check an offer
+              </button>
+            </div>
+            <div class="card feature">
+              <div class="fi">⌁</div>
+              <h3>Personal Success Journey</h3>
+              <p>Get a manageable action plan with progress you can track.</p>
+              <button class="btn ghost sm" onclick="go('journey')">
+                Open journey
+              </button>
+            </div>
+            <div class="card feature">
+              <div class="fi">文</div>
+              <h3>First-Generation Mode</h3>
+              <p>
+                Guided prompts explain application terms, documents and next
+                steps.
+              </p>
+              <button class="btn ghost sm" onclick="toggleMode()">
+                Try guided mode
+              </button>
+            </div>
+            <div class="card feature">
+              <div class="fi">♧</div>
+              <h3>Local Support Network</h3>
+              <p>Prepare requests for mentors, peers and campus support.</p>
+              <button class="btn ghost sm" onclick="go('support')">
+                Find support
+              </button>
+            </div>
+          </div>
+          <div class="grid two">
+            <!-- Dashboard snapshot: opportunities and personal progress. -->
+            <div>
+              <div class="sectionhead">
+                <h2>Recommended starting points</h2>
+                <button class="btn ghost sm" onclick="go('explore')">
+                  View all
+                </button>
+              </div>
+              <div class="grid" id="homeOpps"></div>
+            </div>
+            <div>
+              <div class="sectionhead">
+                <h2>Your momentum</h2>
+                <span class="tiny">Personal action plan</span>
+              </div>
+              <div class="card">
+                <b id="journeyPct">0% complete</b>
+                <div class="bar">
+                  <span id="journeyBar" style="width: 0%"></span>
+                </div>
+                <div id="homeTasks"></div>
+                <button class="btn ghost sm" onclick="go('journey')">
+                  Continue journey →
+                </button>
+              </div>
+              <div class="sectionhead"><h2>Trust reminder</h2></div>
+              <div class="mutedbox">
+                A listing is not a promise of selection. Confirm final
+                eligibility, deadline and application URL with the official
+                provider.
+              </div>
+            </div>
+          </div>
+          <p class="foot">
+            Prototype uses local rule-based analysis, not a live AI model. All
+            listings are illustrative sample data.
+          </p>
+        </section>
+        <!-- OPPORTUNITY EXPLORER PAGE -->
+        <section class="page" id="explore">
+          <div class="head">
+            <div>
+              <div class="eyebrow">DISCOVER WITH PURPOSE</div>
+              <h1>Opportunity explorer</h1>
+              <p>
+                Search sample opportunities, then understand what it takes to
+                apply.
+              </p>
+            </div>
+          </div>
+          <div class="toolbar">
+            <!-- Search and filter controls for the opportunity dataset. -->
+            <input
+              class="field search"
+              id="search"
+              placeholder="Search skill, title or organisation…"
+            /><select class="field" id="type">
+              <option>All types</option>
+              <option>Scholarship</option>
+              <option>Internship</option>
+              <option>Fellowship</option>
+              <option>Competition</option>
+              <option>Learning</option></select
+            ><select class="field" id="levelFilter">
+              <option>All levels</option>
+              <option>Undergraduate</option>
+              <option>School</option>
+              <option>Any</option></select
+            ><select class="field" id="sort">
+              <option value="match">Best fit first</option>
+              <option value="deadline">Deadline soonest</option>
+            </select
+            ><button class="btn ghost" type="button" id="clearFilters">
+              Clear filters
+            </button>
+          </div>
+          <div class="grid opps" id="oppList"></div>
+          <p class="foot">
+            All listings are fictional demonstration records, not live or
+            verified offers.
+          </p>
+        </section>
+        <!-- OPPORTUNITY GAP ANALYZER PAGE -->
+        <section class="page" id="gap">
+          <div class="head">
+            <div>
+              <div class="eyebrow">PERSONALISED READINESS INTELLIGENCE</div>
+              <h1>Opportunity Gap Analyzer</h1>
+              <p>Don't stop at “not eligible”. Find the next practical step.</p>
+            </div>
+          </div>
+          <div class="grid cols">
+            <!-- Gap input form; results are rendered by analyzeGap(). -->
+            <div class="card">
+              <div class="paneltitle">
+                <div class="icon">◈</div>
+                <div>
+                  <h2>Choose an opportunity</h2>
+                  <span class="tiny"
+                    >Compares sample criteria with your profile.</span
+                  >
+                </div>
+              </div>
+              <div class="group">
+                <label>Opportunity</label
+                ><select
+                  id="gapOpportunity"
+                  class="field"
+                  style="width: 100%"
+                ></select>
+              </div>
+              <div class="group" style="margin-top: 12px">
+                <label>Skills you have (comma separated)</label
+                ><input
+                  id="skills"
+                  placeholder="e.g. HTML, communication, Excel"
+                />
+              </div>
+              <div class="group" style="margin-top: 12px">
+                <label>Documents available</label
+                ><input id="docs" placeholder="e.g. student ID, marksheet" />
+              </div>
+              <button
+                class="btn"
+                style="margin-top: 14px"
+                onclick="analyzeGap()"
+              >
+                Analyze my readiness →
+              </button>
+              <div id="gapOutput"></div>
+            </div>
+            <div class="card">
+              <h2>How readiness works</h2>
+              <p class="tiny">
+                An explainable checklist — not a black-box selection prediction.
+              </p>
+              <div class="row">
+                <div class="mini">1</div>
+                <div>
+                  <strong>Profile fit</strong
+                  ><small>Study level and basic criteria</small>
+                </div>
+              </div>
+              <div class="row">
+                <div class="mini">2</div>
+                <div>
+                  <strong>Skill fit</strong
+                  ><small>Required skills compared with your inputs</small>
+                </div>
+              </div>
+              <div class="row">
+                <div class="mini">3</div>
+                <div>
+                  <strong>Document readiness</strong
+                  ><small>Common preparation items checked</small>
+                </div>
+              </div>
+              <div class="row">
+                <div class="mini">4</div>
+                <div>
+                  <strong>Next-best action</strong
+                  ><small>Practical steps to improve readiness</small>
+                </div>
+              </div>
+              <div class="mutedbox" style="margin-top: 14px">
+                Readiness score is not an official eligibility decision or
+                selection probability.
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- APPLICATION DOCTOR PAGE -->
+        <section class="page" id="doctor">
+          <div class="head">
+            <div>
+              <div class="eyebrow">MAKE COMPLEX NOTICES UNDERSTANDABLE</div>
+              <h1>AI Application Doctor</h1>
+              <p>Paste text from a notice and get a structured guide.</p>
+            </div>
+          </div>
+          <div class="grid cols">
+            <!-- Notice input and extraction explanation panels. -->
+            <div class="card">
+              <h2>Understand an opportunity notice</h2>
+              <p class="tiny">
+                Paste notice text. Do not include passwords or sensitive IDs.
+              </p>
+              <textarea
+                id="noticeText"
+                rows="11"
+                style="width: 100%; resize: vertical"
+                placeholder="Paste the official notice text here…"
+              ></textarea>
+              <div
+                style="
+                  display: flex;
+                  gap: 9px;
+                  margin-top: 12px;
+                  flex-wrap: wrap;
+                "
+              >
+                <button class="btn" onclick="doctorAnalyze()">
+                  Explain this notice →</button
+                ><button class="btn ghost" onclick="loadSampleNotice()">
+                  Load sample
+                </button>
+              </div>
+              <p class="foot">
+                Local text-pattern extraction demo. Verify every rule against
+                the original notice.
+              </p>
+            </div>
+            <div class="card">
+              <h2>What the doctor extracts</h2>
+              <div class="row">
+                <div class="mini">◎</div>
+                <div>
+                  <strong>Who can apply?</strong
+                  ><small>Study level and conditions</small>
+                </div>
+              </div>
+              <div class="row">
+                <div class="mini">◷</div>
+                <div>
+                  <strong>Important dates</strong
+                  ><small>Dates found in text</small>
+                </div>
+              </div>
+              <div class="row">
+                <div class="mini">▣</div>
+                <div>
+                  <strong>Documents</strong
+                  ><small>Items mentioned in notice</small>
+                </div>
+              </div>
+              <div class="row">
+                <div class="mini">✓</div>
+                <div>
+                  <strong>Action checklist</strong
+                  ><small>Turn instructions into tasks</small>
+                </div>
+              </div>
+              <div class="mutedbox" style="margin-top: 14px">
+                Pasted text is processed in this browser; no server upload.
+              </div>
+            </div>
+          </div>
+          <div id="doctorOutput"></div>
+        </section>
+        <!-- SCAM-SHIELD PAGE -->
+        <section class="page" id="shield">
+          <div class="head">
+            <div>
+              <div class="eyebrow">PAUSE. CHECK. THEN PROCEED.</div>
+              <h1>Opportunity Scam Shield</h1>
+              <p>
+                Check suspicious messages before you pay, click or share
+                information.
+              </p>
+            </div>
+          </div>
+          <div class="grid cols">
+            <!-- Scam-message input and a static red-flag reference. -->
+            <div class="card">
+              <h2>Check a message or offer</h2>
+              <textarea
+                id="scamText"
+                rows="10"
+                style="width: 100%; resize: vertical"
+                placeholder="Paste suspicious message here…"
+              ></textarea>
+              <div class="group" style="margin-top: 12px">
+                <label>Does it ask for payment to secure selection?</label
+                ><select id="feeAsk" class="field">
+                  <option value="unknown">Not sure / not mentioned</option>
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
+              <button class="btn" style="margin-top: 13px" onclick="scanScam()">
+                Scan for red flags →
+              </button>
+              <div id="scamOutput"></div>
+            </div>
+            <div class="card">
+              <h2>Red flags to recognise</h2>
+              <div class="risk high">
+                <b>🚩 Guaranteed selection</b>
+                <p class="tiny">
+                  Treat guaranteed job or scholarship promises with caution.
+                </p>
+              </div>
+              <div class="risk medium">
+                <b>⚠ Urgent payment pressure</b>
+                <p class="tiny">
+                  Be cautious about fees demanded through personal accounts.
+                </p>
+              </div>
+              <div class="risk medium">
+                <b>⚠ Sensitive information request</b>
+                <p class="tiny">Never share passwords, OTPs or banking PINs.</p>
+              </div>
+              <div class="risk low">
+                <b>✓ Verify independently</b>
+                <p class="tiny">
+                  Visit the organisation's official website directly.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- SUCCESS JOURNEY PAGE -->
+        <section class="page" id="journey">
+          <div class="head">
+            <div>
+              <div class="eyebrow">SMALL STEPS. REAL PROGRESS.</div>
+              <h1>My success journey</h1>
+              <p>
+                A personal action plan from discovery to application submission.
+              </p>
+            </div>
+            <button class="btn ghost" onclick="resetJourney()">
+              Reset plan
+            </button>
+            <button class="btn ghost" onclick="exportJourney()">Export checklist</button>
+            <button class="btn ghost" onclick="window.print()">Print checklist</button>
+          </div>
+          <div class="grid cols">
+            <!-- Journey progress and document-readiness checklists. -->
+            <div class="card">
+              <div style="display: flex; justify-content: space-between">
+                <h2>Your action roadmap</h2>
+                <strong class="score" id="journeyScore">0%</strong>
+              </div>
+              <div class="bar">
+                <span id="journeyBar2" style="width: 0%"></span>
+              </div>
+              <div id="journeyTasks"></div>
+            </div>
+            <div class="card">
+              <h2>Application readiness kit</h2>
+              <p class="tiny">
+                Only submit documents requested by the official provider.
+              </p>
+              <div id="kitTasks"></div>
+              <button
+                class="btn teal"
+                style="margin-top: 14px"
+                onclick="toast('Checklist progress saved in this browser.')"
+              >
+                Save progress ✓
+              </button>
+            </div>
+          </div>
+        </section>
+        <!-- SUPPORT NETWORK PAGE -->
+        <section class="page" id="support">
+          <div class="head">
+            <div>
+              <div class="eyebrow">NO STUDENT SHOULD APPLY ALONE</div>
+              <h1>Local support network</h1>
+              <p>
+                Prepare a request for human help from mentors, peers and campus
+                support.
+              </p>
+            </div>
+          </div>
+          <div class="grid features">
+            <!-- Support-card shortcuts prepare reusable human-review requests. -->
+            <div class="card">
+              <div class="fi">🎓</div>
+              <h3>College placement cell</h3>
+              <p>Ask about verified listings and application review.</p>
+              <button
+                class="btn ghost sm"
+                onclick="supportRequest('Placement cell')"
+              >
+                Prepare request
+              </button>
+            </div>
+            <div class="card">
+              <div class="fi">🤝</div>
+              <h3>NGO / community partner</h3>
+              <p>Seek document guidance and local programme support.</p>
+              <button
+                class="btn ghost sm"
+                onclick="supportRequest('NGO partner')"
+              >
+                Prepare request
+              </button>
+            </div>
+            <div class="card">
+              <div class="fi">♧</div>
+              <h3>Alumni mentor</h3>
+              <p>Ask for advice on resumes, interviews and essays.</p>
+              <button
+                class="btn ghost sm"
+                onclick="supportRequest('Alumni mentor')"
+              >
+                Prepare request
+              </button>
+            </div>
+          </div>
+          <div class="card" style="margin-top: 15px">
+            <h2>Peer application review</h2>
+            <div class="formgrid">
+              <div class="group">
+                <label>What needs review?</label
+                ><select id="reviewType">
+                  <option>Resume</option>
+                  <option>Statement of purpose</option>
+                  <option>Application answers</option>
+                  <option>Opportunity eligibility</option>
+                </select>
+              </div>
+              <div class="group">
+                <label>Preferred support</label
+                ><select id="reviewMode">
+                  <option>Peer review</option>
+                  <option>Alumni mentor</option>
+                  <option>Placement cell</option>
+                </select>
+              </div>
+              <div class="group full">
+                <label>What help do you need?</label
+                ><textarea
+                  id="reviewNeed"
+                  rows="3"
+                  placeholder="Briefly describe the feedback you need…"
+                ></textarea>
+              </div>
+              <div class="group full">
+                <button class="btn" onclick="makeReviewRequest()">
+                  Create review request
+                </button>
+              </div>
+            </div>
+            <div id="supportOutput"></div>
+            <p class="foot">
+              No real mentors or partner organisations are connected in this
+              demo.
+            </p>
+          </div>
+        </section>
+        <!-- STUDENT PROFILE PAGE -->
+        <section class="page" id="profile">
+          <div class="head">
+            <div>
+              <div class="eyebrow">YOUR PROFILE, YOUR CONTROL</div>
+              <h1>Student profile</h1>
+              <p>Share only what is needed to personalise your journey.</p>
+            </div>
+          </div>
+          <div class="card">
+            <!-- Student data is stored only in browser localStorage after consent. -->
+            <form id="profileForm" class="formgrid">
+              <div class="group">
+                <label for="pName">Full name</label
+                ><input id="pName" name="name" placeholder="Your name" maxlength="80" required />
+              </div>
+              <div class="group">
+                <label>Study level</label
+                ><select id="pLevel">
+                  <option>Undergraduate</option>
+                  <option>School</option>
+                  <option>Graduate</option>
+                </select>
+              </div>
+              <div class="group">
+                <label>Course / class</label
+                ><input id="pCourse" placeholder="e.g. BCA, BSc, Class 12" />
+              </div>
+              <div class="group">
+                <label>Current year</label
+                ><select id="pYear">
+                  <option>1st Year</option>
+                  <option>2nd Year</option>
+                  <option>3rd Year</option>
+                  <option>4th Year</option>
+                  <option>School</option>
+                  <option>Graduate</option>
+                </select>
+              </div>
+              <div class="group">
+                <label>State</label
+                ><input id="pState" placeholder="e.g. Maharashtra" />
+              </div>
+              <div class="group">
+                <label>Interests</label
+                ><input
+                  id="pInterests"
+                  placeholder="technology, design, social impact"
+                />
+              </div>
+              <div class="group">
+                <label>Skills</label
+                ><input id="pSkills" placeholder="C, HTML, communication" />
+              </div>
+              <div class="group">
+                <label>Background (optional)</label
+                ><select id="pBackground">
+                  <option>Prefer not to say</option>
+                  <option>First-generation learner</option>
+                  <option>Have family application support</option>
+                </select>
+              </div>
+              <div class="group full">
+                <label
+                  style="
+                    display: flex;
+                    gap: 8px;
+                    align-items: center;
+                    font-weight: 500;
+                  "
+                  ><input id="pConsent" type="checkbox" style="width: auto" /> I
+                  consent to using these details locally to personalise this
+                  demo.</label
+                >
+              </div>
+              <div
+                class="group full"
+                style="display: flex; gap: 10px; flex-wrap: wrap"
+              >
+                <button class="btn" type="submit">Save profile</button
+                ><button class="btn red" type="button" onclick="clearAll()">
+                  Clear all local data
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="mutedbox" style="margin-top: 14px">
+            This prototype stores profile and progress in browser localStorage.
+            No account, server, cloud vault or external AI service. Avoid
+            entering sensitive information.
+          </div>
+        </section>
+      </div>
+      <footer class="foot" style="text-align:center;padding:0 0 24px">
+        Demo data stays in this browser.
+        <button class="btn ghost sm" type="button" onclick="go('profile')">
+          Privacy and data controls
+        </button>
+      </footer>
+    </main>
+    <!-- SHARED NOTIFICATION AND DETAILS MODAL -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modalback" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <div class="modalhead">
+          <h2 id="modalTitle">Details</h2>
+          <button class="x" onclick="closeModal()">×</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+    <script>
+      // ==========================================================
+      // DEMO DATA
+      // These records are illustrative and are not live listings.
+      // ==========================================================
+      const opportunities = [
+        {
+          id: 1,
+          title: "Future Tech Learner Scholarship",
+          org: "PathBridge Demo Foundation",
+          type: "Scholarship",
+          level: "Undergraduate",
+          reward: "Up to ₹40,000",
+          deadline: "2027-01-15",
+          skills: ["communication", "technology"],
+          docs: ["student id", "marksheet", "income certificate"],
+          desc: "Illustrative financial support for undergraduates pursuing technology or related fields.",
+          rules:
+            "Undergraduate students. Income, domicile and academic conditions must be confirmed in the official notice.",
+        },
+        {
+          id: 2,
+          title: "Digital Skills Internship",
+          org: "PathBridge Demo Labs",
+          type: "Internship",
+          level: "Undergraduate",
+          reward: "Learning experience",
+          deadline: "2026-12-22",
+          skills: ["html", "python", "communication"],
+          docs: ["resume", "student id"],
+          desc: "Sample guided internship pathway focused on digital skills and workplace experience.",
+          rules:
+            "Students interested in digital skills. Confirm course, age, location and time requirements.",
+        },
+        {
+          id: 3,
+          title: "Young Innovators Challenge",
+          org: "PathBridge Demo Network",
+          type: "Competition",
+          level: "Any",
+          reward: "Awards vary",
+          deadline: "2027-02-05",
+          skills: ["problem solving", "design", "technology"],
+          docs: ["project summary", "team details"],
+          desc: "Illustrative challenge for student ideas, prototypes and community solutions.",
+          rules:
+            "School and college students. Team size, theme and submission rules depend on the official call.",
+        },
+        {
+          id: 4,
+          title: "Community Impact Fellowship",
+          org: "PathBridge Demo Collective",
+          type: "Fellowship",
+          level: "Undergraduate",
+          reward: "Stipend varies",
+          deadline: "2027-01-28",
+          skills: ["leadership", "communication"],
+          docs: ["resume", "statement of purpose"],
+          desc: "Sample fellowship for students interested in solving local community problems.",
+          rules:
+            "Undergraduate applicants with interest in community projects. Confirm region and time commitment.",
+        },
+        {
+          id: 5,
+          title: "Data Foundations Learning Track",
+          org: "PathBridge Demo Academy",
+          type: "Learning",
+          level: "Any",
+          reward: "Free learning (sample)",
+          deadline: "2027-03-01",
+          skills: ["technology", "problem solving"],
+          docs: ["email address"],
+          desc: "Sample self-paced programme to build data and analytical foundations.",
+          rules:
+            "Open to learners at different levels; prerequisites should be checked with provider.",
+        },
+        {
+          id: 6,
+          title: "School Excellence Grant",
+          org: "PathBridge Demo Foundation",
+          type: "Scholarship",
+          level: "School",
+          reward: "Support varies",
+          deadline: "2027-01-09",
+          skills: ["general"],
+          docs: ["school id", "marksheet"],
+          desc: "Illustrative school-level grant to demonstrate matching and filters.",
+          rules:
+            "School students. Grade, household income and region rules must be verified.",
+        },
+      ];
+      const journeyDefaults = [
+        "Complete your student profile",
+        "Choose one target opportunity",
+        "Understand the official eligibility rules",
+        "Prepare the required documents",
+        "Review your application with a trusted person",
+        "Submit through the official provider website",
+      ];
+      const kitDefaults = [
+        "Academic marksheets / transcripts",
+        "Student ID or enrolment proof",
+        "Updated resume (if requested)",
+        "Income certificate (if applicable)",
+        "Domicile / category proof (if applicable)",
+        "Statement of purpose (if requested)",
+      ];
+
+      // ==========================================================
+      // APPLICATION STATE
+      // State is saved locally in the browser with localStorage.
+      // ==========================================================
+      const defaultDb = {
+        profile: {},
+        saved: [],
+        apps: [],
+        journey: [],
+        kit: [],
+        mode: false,
+        requests: [],
+        filters: {
+          search: "",
+          type: "All types",
+          level: "All levels",
+          sort: "match",
+        },
+      };
+      function loadDb() {
+        try {
+          const stored = JSON.parse(localStorage.getItem("pbAI") || "null");
+          if (!stored || typeof stored !== "object") return { ...defaultDb };
+          return {
+            ...defaultDb,
+            ...stored,
+            profile: stored.profile && typeof stored.profile === "object" ? stored.profile : {},
+            saved: Array.isArray(stored.saved) ? stored.saved : [],
+            apps: Array.isArray(stored.apps) ? stored.apps : [],
+            journey: Array.isArray(stored.journey) ? stored.journey : [],
+            kit: Array.isArray(stored.kit) ? stored.kit : [],
+            requests: Array.isArray(stored.requests) ? stored.requests : [],
+            mode: Boolean(stored.mode),
+            filters:
+              stored.filters && typeof stored.filters === "object"
+                ? { ...defaultDb.filters, ...stored.filters }
+                : { ...defaultDb.filters },
+          };
+        } catch (error) {
+          return { ...defaultDb };
+        }
+      }
+      let db = loadDb();
+      const $ = (id) => document.getElementById(id);
+      let modalTrigger = null;
+
+      // ==========================================================
+      // SHARED UI HELPERS
+      // ==========================================================
+      function save() {
+        try {
+          localStorage.setItem("pbAI", JSON.stringify(db));
+          stats();
+        } catch (error) {
+          toast("Browser storage is unavailable or full.");
+        }
+      }
+
+      // Display a short-lived feedback message without changing page state.
+      function toast(s) {
+        let t = $("toast");
+        t.textContent = s;
+        t.style.display = "block";
+        clearTimeout(window.tt);
+        window.tt = setTimeout(() => (t.style.display = "none"), 3000);
+      }
+
+      // Navigate between sections and refresh section-specific dynamic content.
+      function go(id) {
+        // Switch the active page while updating navigation and page title.
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.toggle("active", p.id === id));
+        document
+          .querySelectorAll(".nav button")
+          .forEach((b) => b.classList.toggle("active", b.dataset.page === id));
+        let n = {
+          home: "Command centre",
+          explore: "Opportunity explorer",
+          gap: "Opportunity gap analyzer",
+          doctor: "Application doctor",
+          shield: "Scam shield",
+          journey: "Success journey",
+          support: "Support network",
+          profile: "Student profile",
+        };
+        $("pageLabel").textContent = n[id];
+        $("sidebar").classList.remove("open");
+        $("hamb").setAttribute("aria-expanded", "false");
+        if (id === "gap") fillSelect();
+        if (id === "explore") renderOpps();
+        if (id === "journey") renderJourney();
+      }
+      document
+        .querySelectorAll(".nav button")
+        .forEach((b) => (b.onclick = () => go(b.dataset.page)));
+      $("hamb").onclick = () => $("sidebar").classList.toggle("open");
+      function esc(s) {
+        return String(s || "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+
+      // Build an opportunity card for the explorer and command-centre lists.
+      function card(o) {
+        const deadline = new Date(o.deadline + "T00:00:00");
+        const daysLeft = Math.ceil((deadline - new Date()) / 86400000);
+        const countdown = daysLeft >= 0 ? `${daysLeft} days left` : "Deadline passed";
+        return `<div class="card opp"><div class="ophead"><span class="tag ${o.type === "Scholarship" ? "gold" : o.type === "Internship" ? "cyan" : ""}">${o.type}</span><button class="btn ghost sm" onclick="toggleSave(${o.id})" aria-label="${db.saved.includes(o.id) ? "Remove" : "Save"} ${esc(o.title)}">${db.saved.includes(o.id) ? "♥ Saved" : "♡ Save"}</button></div><div><h3>${esc(o.title)}</h3><span class="tiny">${esc(o.org)}</span></div><div class="oppdesc">${esc(o.desc)}</div><div class="metas"><span>◷ ${deadline.toLocaleDateString("en-IN", { day: "numeric", month: "short" })} · ${countdown}</span><span>◎ ${o.level}</span></div><div class="opfoot"><span class="reward">${esc(o.reward)}</span><button class="btn sm" onclick="openOpp(${o.id})">Explore →</button></div></div>`;
+      }
+      // ==========================================================
+      // OPPORTUNITY EXPLORER
+      // ==========================================================
+      function renderOpps() {
+        // Combine text search with type and study-level filters.
+        let q = ($("search").value || "").toLowerCase(),
+          t = $("type").value,
+          l = $("levelFilter").value,
+          sort = $("sort").value;
+        db.filters = { search: $("search").value, type: t, level: l, sort };
+        try {
+          localStorage.setItem("pbAI", JSON.stringify(db));
+        } catch (error) {
+          // Rendering should continue if browser storage is unavailable.
+        }
+        let a = opportunities.filter(
+          (o) =>
+            (t === "All types" || o.type === t) &&
+            (l === "All levels" || o.level === l || o.level === "Any") &&
+            (o.title + " " + o.desc + " " + o.skills.join(" "))
+              .toLowerCase()
+              .includes(q),
+        );
+        if (sort === "deadline")
+          a.sort((x, y) => x.deadline.localeCompare(y.deadline));
+        $("oppList").innerHTML = a.length
+          ? a.map(card).join("")
+          : '<div class="card empty">No matches. Try a different filter.</div>';
+      }
+      ["search", "type", "levelFilter", "sort"].forEach((id) =>
+        $(id).addEventListener(
+          id === "search" ? "input" : "change",
+          renderOpps,
+        ),
+      );
+      $("clearFilters").onclick = () => {
+        $("search").value = "";
+        $("type").value = "All types";
+        $("levelFilter").value = "All levels";
+        $("sort").value = "match";
+        renderOpps();
+        toast("Opportunity filters cleared");
+      };
+      // Toggle saved state for an opportunity and refresh dependent counters.
+      function toggleSave(id) {
+        db.saved = db.saved.includes(id)
+          ? db.saved.filter((x) => x !== id)
+          : [...db.saved, id];
+        save();
+        renderOpps();
+        renderHome();
+        toast(
+          db.saved.includes(id)
+            ? "Saved to shortlist"
+            : "Removed from shortlist",
+        );
+      }
+      function openOpp(id) {
+        let o = opportunities.find((x) => x.id === id);
+        modalTrigger = document.activeElement;
+        $("modalTitle").textContent = o.title;
+        $("modalBody").innerHTML =
+          `<span class="tag">${o.type}</span><p class="muted">${esc(o.desc)}</p><h3>Eligibility notes</h3><p class="tiny">${esc(o.rules)}</p><h3>Common preparation documents</h3><ul class="tiny">${o.docs.map((d) => "<li>" + esc(d) + "</li>").join("")}</ul><div class="mutedbox"><strong>Source status:</strong> Demonstration record only. No official provider link is supplied; verify the organisation, deadline and application URL independently on its official website.</div><button class="btn" style="margin-top:13px" onclick="startApp(${id});closeModal()">Add to application tracker</button> <button class="btn ghost" style="margin-top:13px" onclick="go('gap');closeModal();$('gapOpportunity').value='${id}'">Analyze gaps</button>`;
+        $("modal").style.display = "flex";
+        $("modal").querySelector("button, [href], input, select, textarea")?.focus();
+      }
+      function closeModal() {
+        $("modal").style.display = "none";
+        if (modalTrigger && document.contains(modalTrigger)) modalTrigger.focus();
+        modalTrigger = null;
+      }
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && $("modal").style.display === "flex") {
+          closeModal();
+        }
+        if (event.key === "Escape" && $("sidebar").classList.contains("open")) {
+          $("sidebar").classList.remove("open");
+          $("hamb").setAttribute("aria-expanded", "false");
+          $("hamb").focus();
+        }
+        if (
+          event.key === "Tab" &&
+          $("modal").style.display === "flex"
+        ) {
+          const focusable = [
+            ...$("modal").querySelectorAll(
+              'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+            ),
+          ].filter((element) => !element.disabled);
+          if (!focusable.length) return;
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+      $("modal").addEventListener("click", (event) => {
+        if (event.target === $("modal")) closeModal();
+      });
+      function startApp(id) {
+        if (!db.apps.some((a) => a.id === id))
+          db.apps.push({ id, status: "Planning" });
+        save();
+        toast("Added to application tracker");
+      }
+      function updateAppStatus(id, status) {
+        const application = db.apps.find((app) => app.id === id);
+        if (application) application.status = status;
+        save();
+        renderAppTracker();
+        toast("Application status updated");
+      }
+      function removeApp(id) {
+        if (confirm("Remove this application from your local tracker?")) {
+          db.apps = db.apps.filter((app) => app.id !== id);
+          save();
+          renderAppTracker();
+          toast("Removed from application tracker");
+        }
+      }
+      function renderAppTracker() {
+        if (!db.apps.length) {
+          $("appTracker").innerHTML =
+            '<div class="empty">No applications in motion.</div>';
+          return;
+        }
+        $("appTracker").innerHTML = db.apps
+          .map((app) => {
+            const opportunity = opportunities.find((item) => item.id === app.id);
+            if (!opportunity) return "";
+            const statuses = ["Planning", "Preparing", "Submitted", "Completed"];
+            return `<div class="row"><div class="mini">↗</div><div style="flex:1"><strong>${esc(opportunity.title)}</strong><small>${esc(opportunity.org)} · Deadline ${new Date(opportunity.deadline + "T00:00:00").toLocaleDateString("en-IN")}</small></div><select class="field" aria-label="Status for ${esc(opportunity.title)}" onchange="updateAppStatus(${app.id}, this.value)" style="padding:8px">${statuses.map((status) => `<option ${app.status === status ? "selected" : ""}>${status}</option>`).join("")}</select><button class="btn ghost sm" onclick="removeApp(${app.id})" aria-label="Remove ${esc(opportunity.title)}">Remove</button></div>`;
+          })
+          .join("");
+      }
+      function renderHome() {
+        $("homeOpps").innerHTML = opportunities.slice(0, 2).map(card).join("");
+      }
+      // Update dashboard counters and the profile greeting.
+      function stats() {
+        let pct = Math.round(
+          (db.journey.length / journeyDefaults.length) * 100,
+        );
+        $("sMatches").textContent = opportunities.length;
+        $("sSaved").textContent = db.saved.length;
+        $("sApps").textContent = db.apps.length;
+        $("sSteps").textContent = pct + "%";
+        $("welcomeName").textContent = db.profile.name
+          ? db.profile.name.split(" ")[0]
+          : "Student";
+        $("avatar").textContent = (db.profile.name || "S")
+          .charAt(0)
+          .toUpperCase();
+        $("journeyPct").textContent = pct + "% complete";
+        $("journeyBar").style.width = pct + "%";
+        renderAppTracker();
+      }
+      function fillSelect() {
+        $("gapOpportunity").innerHTML = opportunities
+          .map((o) => `<option value="${o.id}">${esc(o.title)}</option>`)
+          .join("");
+      }
+      // ==========================================================
+      // GAP ANALYZER
+      // ==========================================================
+      function analyzeGap() {
+        let o = opportunities.find((x) => x.id === +$("gapOpportunity").value),
+          p = db.profile,
+          level = p.level || "Undergraduate",
+          ok = o.level === "Any" || o.level === level,
+          sk = ($("skills").value || p.skills || "")
+            .toLowerCase()
+            .split(",")
+            .map((x) => x.trim())
+            .filter(Boolean),
+          docs = ($("docs").value || "").toLowerCase(),
+          hits = o.skills.filter((s) =>
+            sk.some((x) => x.includes(s) || s.includes(x)),
+          ),
+          dh = o.docs.filter((d) => docs.includes(d)),
+          score = Math.round(
+            (ok ? 40 : 10) +
+              (hits.length / Math.max(1, o.skills.length)) * 30 +
+              (dh.length / Math.max(1, o.docs.length)) * 30,
+          ),
+          g = [];
+        if (!ok)
+          g.push(
+            "Your study level does not match this sample rule. Explore a suitable level.",
+          );
+        o.skills
+          .filter((s) => !hits.includes(s))
+          .forEach((s) => g.push("Build or demonstrate the skill: " + s));
+        o.docs
+          .filter((d) => !dh.includes(d))
+          .forEach((d) => g.push("Check whether you need: " + d));
+        if (!g.length)
+          g.push(
+            "Your entered details cover the sample checks. Verify official conditions.",
+          );
+        $("gapOutput").innerHTML =
+          `<div class="result"><div class="tiny">EXPLAINABLE READINESS INDICATOR</div><div class="score">${score}/100</div><div class="bar"><span style="width:${score}%"></span></div><p class="tiny">${ok ? "Study level matches sample rule." : "Study level may not match."} ${hits.length}/${o.skills.length} skill signals and ${dh.length}/${o.docs.length} document signals found.</p><h3>What to do next</h3>${g.map((x) => `<div class="check"><span style="color:var(--c)">→</span><span>${esc(x)}</span></div>`).join("")}<button class="btn teal sm" style="margin-top:12px" onclick="addJourney()">Add next step to journey</button><p class="foot">This is a prototype checklist score, not official eligibility or selection probability.</p></div>`;
+      }
+      // ==========================================================
+      // APPLICATION DOCTOR
+      // ==========================================================
+      function loadSampleNotice() {
+        $("noticeText").value =
+          "Applicants must be enrolled in an undergraduate programme at a recognised institution. Candidates should have an interest in technology. Submit academic marksheets, student identity card, updated resume and statement of purpose. The completed application must be submitted before 15 January 2027. Shortlisted candidates may be invited for an interview. There is no guarantee of selection.";
+        toast("Sample notice loaded");
+      }
+      function doctorAnalyze() {
+        let txt = $("noticeText").value.trim();
+        if (txt.length < 35) {
+          toast("Paste a longer notice.");
+          return;
+        }
+        let l = txt.toLowerCase(),
+          docs = [
+            "academic marksheets",
+            "marksheets",
+            "transcripts",
+            "student identity card",
+            "student id",
+            "resume",
+            "cv",
+            "statement of purpose",
+            "recommendation letter",
+            "income certificate",
+            "domicile certificate",
+            "portfolio",
+            "project summary",
+          ].filter((x) => l.includes(x)),
+          dates = [
+            ...txt.matchAll(
+              /\b\d{1,2}\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{4}\b/gi,
+            ),
+          ].map((x) => x[0]),
+          rules = [];
+        if (l.includes("undergraduate"))
+          rules.push("Notice mentions undergraduate enrolment.");
+        if (l.includes("school"))
+          rules.push("Notice mentions school applicants.");
+        if (l.includes("income"))
+          rules.push(
+            "Income-related conditions may apply; find the exact threshold.",
+          );
+        if (l.includes("recognised institution"))
+          rules.push("Institution may need to be recognised.");
+        if (l.includes("interview"))
+          rules.push("Shortlisted applicants may have an interview.");
+        if (!rules.length)
+          rules.push(
+            "No clear eligibility rule detected. Review full notice manually.",
+          );
+        let tasks = [
+          ...docs.map((x) => "Prepare or locate: " + x),
+          ...dates.map((x) => "Add date to calendar: " + x),
+          "Visit official provider page and verify the original notice",
+          "Review all eligibility and submission instructions",
+        ];
+        $("doctorOutput").innerHTML =
+          `<div class="card" style="margin-top:15px"><div class="eyebrow">NOTICE BREAKDOWN</div><h2>Your plain-language guide</h2><div class="grid two"><div><h3>Rules detected</h3>${rules.map((x) => `<div class="check">• ${esc(x)}</div>`).join("")}<h3 style="margin-top:14px">Dates detected</h3><p class="tiny">${dates.length ? dates.map(esc).join(", ") : "No clear date found. Check original notice."}</p></div><div><h3>Documents detected</h3>${docs.length ? docs.map((x) => `<label class="check"><input type="checkbox"><span>${esc(x)}</span></label>`).join("") : '<p class="tiny">No common document names detected.</p>'}</div></div><h3 style="margin-top:15px">Action checklist</h3>${[...new Set(tasks)].map((x) => `<label class="check"><input type="checkbox"><span>${esc(x)}</span></label>`).join("")}<div class="mutedbox">Keyword extraction can miss or misinterpret conditions. Verify every item against the complete official notice.</div></div>`;
+      }
+      // ==========================================================
+      // SCAM SHIELD
+      // ==========================================================
+      function scanScam() {
+        let txt = $("scamText").value.trim(),
+          fee = $("feeAsk").value;
+        if (txt.length < 10 && fee === "unknown") {
+          toast("Paste a message or answer payment question.");
+          return;
+        }
+        let l = txt.toLowerCase(),
+          f = [];
+        let pats = [
+          [
+            "guaranteed selection|100% guaranteed|guaranteed job|sure shot|direct selection",
+            "Guaranteed selection or job promise",
+            "high",
+          ],
+          [
+            "pay now|urgent payment|limited time|act immediately|registration fee|processing fee",
+            "Urgent payment or pressure language",
+            "medium",
+          ],
+          [
+            "otp|password|bank pin|upi pin|cvv",
+            "Request for highly sensitive credentials",
+            "high",
+          ],
+          [
+            "whatsapp only|telegram only|personal account|gmail.com",
+            "Unofficial or hard-to-verify contact channel",
+            "medium",
+          ],
+          [
+            "no interview|without exam|instant offer",
+            "Unusually easy selection claim",
+            "medium",
+          ],
+          [
+            "click this link|shorturl|bit.ly",
+            "Link requires independent verification",
+            "medium",
+          ],
+        ];
+        pats.forEach(([re, label, sev]) => {
+          if (new RegExp(re).test(l)) f.push({ label, sev });
+        });
+        if (fee === "yes")
+          f.push({
+            label: "Payment requested to secure selection",
+            sev: "high",
+          });
+        if (!f.length)
+          f.push({
+            label:
+              "No listed red-flag phrase detected. This does not prove authenticity.",
+            sev: "low",
+          });
+        let high = f.some((x) => x.sev === "high"),
+          med = f.some((x) => x.sev === "medium");
+        $("scamOutput").innerHTML =
+          `<div class="result"><div class="tiny">RULE-BASED RED-FLAG CHECK</div><h2 style="color:${high ? "var(--r)" : med ? "var(--y)" : "var(--g)"}">${high ? "HIGH CAUTION" : med ? "REVIEW CAREFULLY" : "NO KEYWORD ALERT"}</h2><p class="tiny">${f.length} observation(s)</p>${f.map((x) => `<div class="risk ${x.sev}"><b>${x.sev === "high" ? "🚩" : x.sev === "medium" ? "⚠" : "✓"} ${esc(x.label)}</b><p class="tiny">Verify the organisation and offer independently before proceeding.</p></div>`).join("")}<h3>Safer next steps</h3><ol class="tiny"><li>Never share OTPs, passwords, PINs or banking credentials.</li><li>Do not pay personal accounts to secure selection.</li><li>Find the organisation's official website independently.</li><li>Contact a published official phone or email.</li><li>Ask a trusted teacher or placement cell to review the offer.</li></ol><p class="foot">Keyword warning aid only, not a fraud detector or authenticity guarantee.</p></div>`;
+      }
+      // ==========================================================
+      // SUCCESS JOURNEY
+      // ==========================================================
+      function renderJourney() {
+        let p = Math.round((db.journey.length / journeyDefaults.length) * 100);
+        $("journeyTasks").innerHTML = journeyDefaults
+          .map(
+            (s, i) =>
+              `<label class="check ${db.journey.includes(i) ? "done" : ""}"><input type="checkbox" ${db.journey.includes(i) ? "checked" : ""} onchange="toggleJourney(${i})"><span>${s}</span></label>`,
+          )
+          .join("");
+        $("kitTasks").innerHTML = kitDefaults
+          .map(
+            (s, i) =>
+              `<label class="check ${db.kit.includes(i) ? "done" : ""}"><input type="checkbox" ${db.kit.includes(i) ? "checked" : ""} onchange="toggleKit(${i})"><span>${s}</span></label>`,
+          )
+          .join("");
+        $("journeyScore").textContent = p + "%";
+        $("journeyBar2").style.width = p + "%";
+      }
+      function toggleJourney(i) {
+        db.journey = db.journey.includes(i)
+          ? db.journey.filter((x) => x !== i)
+          : [...db.journey, i];
+        save();
+        renderJourney();
+        renderHomeTasks();
+      }
+      function toggleKit(i) {
+        db.kit = db.kit.includes(i)
+          ? db.kit.filter((x) => x !== i)
+          : [...db.kit, i];
+        save();
+        renderJourney();
+      }
+      function resetJourney() {
+        if (confirm("Reset journey and document checklist?")) {
+          db.journey = [];
+          db.kit = [];
+          save();
+          renderJourney();
+          renderHomeTasks();
+        }
+      }
+      function exportJourney() {
+        const completed = journeyDefaults
+          .filter((_, index) => db.journey.includes(index))
+          .map((item) => "✓ " + item);
+        const pending = journeyDefaults
+          .filter((_, index) => !db.journey.includes(index))
+          .map((item) => "☐ " + item);
+        const documents = kitDefaults
+          .filter((_, index) => db.kit.includes(index))
+          .map((item) => "✓ " + item);
+        const text = [
+          "PathBridge AI - Success Journey",
+          "",
+          "Action roadmap:",
+          ...completed,
+          ...pending,
+          "",
+          "Document readiness:",
+          ...documents,
+        ].join("\n");
+        copyText(text);
+      }
+      function addJourney() {
+        let i = journeyDefaults.findIndex((x, n) => !db.journey.includes(n));
+        if (i >= 0) db.journey.push(i);
+        save();
+        renderJourney();
+        renderHomeTasks();
+        toast("Next action added to journey");
+      }
+      function renderHomeTasks() {
+        $("homeTasks").innerHTML = journeyDefaults
+          .slice(0, 3)
+          .map(
+            (s, i) =>
+              `<label class="check"><input type="checkbox" ${db.journey.includes(i) ? "checked" : ""} onchange="toggleJourney(${i})"><span>${s}</span></label>`,
+          )
+          .join("");
+      }
+      // ==========================================================
+      // FIRST-GENERATION MODE AND SUPPORT
+      // ==========================================================
+      function toggleMode() {
+        db.mode = !db.mode;
+        save();
+        $("modeToggle").textContent =
+          "◉ First-Generation Mode: " + (db.mode ? "ON" : "OFF");
+        toast(
+          db.mode
+            ? "Guided mode enabled: use the plain-language checklists and prompts."
+            : "Guided mode disabled",
+        );
+      }
+      function supportRequest(kind) {
+        modalTrigger = document.activeElement;
+        let msg = `Hello, I am a student looking for guidance about an education or career opportunity. Could someone from ${kind} help me understand eligibility, documents and application steps? Thank you.`;
+        $("modalTitle").textContent = "Support request · " + kind;
+        $("modalBody").innerHTML =
+          `<p class="tiny">Copy and send this to a trusted contact or institution.</p><textarea id="requestText" rows="5" style="width:100%">${esc(msg)}</textarea><button class="btn" style="margin-top:10px" onclick="copyText($('requestText').value)">Copy request</button>`;
+        $("modal").style.display = "flex";
+        $("requestText").focus();
+      }
+      function makeReviewRequest() {
+        let type = $("reviewType").value,
+          mode = $("reviewMode").value,
+          need = $("reviewNeed").value.trim();
+        if (!need) {
+          toast("Describe what feedback you need.");
+          return;
+        }
+        db.requests.push({
+          type,
+          mode,
+          need,
+          date: new Date().toLocaleDateString(),
+        });
+        save();
+        $("supportOutput").innerHTML =
+          `<div class="result"><h3>Review request prepared ✓</h3><p class="tiny">${esc(mode)} · ${esc(type)}</p><p>${esc(need)}</p><button class="btn ghost sm" onclick="copyText(${JSON.stringify("I would appreciate a review of my " + type + ". Support requested: " + need)})">Copy request</button></div>`;
+        toast("Request saved locally");
+      }
+      function copyText(t) {
+        if (navigator.clipboard?.writeText)
+          navigator.clipboard
+            .writeText(t)
+            .then(() => toast("Copied"))
+            .catch(() => toast("Select and copy manually"));
+        else toast("Select and copy manually");
+      }
+      // ==========================================================
+      // STUDENT PROFILE AND INITIALIZATION
+      // ==========================================================
+      $("profileForm").onsubmit = (e) => {
+        e.preventDefault();
+        if (!$("pConsent").checked) {
+          toast("Please confirm consent.");
+          return;
+        }
+        db.profile = {
+          name: $("pName").value,
+          level: $("pLevel").value,
+          course: $("pCourse").value,
+          year: $("pYear").value,
+          state: $("pState").value,
+          interests: $("pInterests").value,
+          skills: $("pSkills").value,
+          background: $("pBackground").value,
+        };
+        save();
+        toast("Profile saved in this browser");
+      };
+      function loadProfile() {
+        let p = db.profile || {},
+          m = {
+            pName: "name",
+            pLevel: "level",
+            pCourse: "course",
+            pYear: "year",
+            pState: "state",
+            pInterests: "interests",
+            pSkills: "skills",
+            pBackground: "background",
+          };
+        Object.entries(m).forEach(([id, k]) => {
+          if (p[k]) $(id).value = p[k];
+        });
+        $("pConsent").checked = !!p.name;
+        $("skills").value = p.skills || "";
+      }
+      function clearAll() {
+        if (confirm("Clear all PathBridge data from this browser?")) {
+          db = {
+            profile: {},
+            saved: [],
+            apps: [],
+            journey: [],
+            kit: [],
+            mode: false,
+            requests: [],
+            filters: {
+              search: "",
+              type: "All types",
+              level: "All levels",
+              sort: "match",
+            },
+          };
+          save();
+          loadProfile();
+          renderHome();
+          renderJourney();
+          renderHomeTasks();
+          toast("All local demo data cleared");
+        }
+      }
+      $("modeToggle").onclick = toggleMode;
+      $("hamb").onclick = () => {
+        const isOpen = $("sidebar").classList.toggle("open");
+        $("hamb").setAttribute("aria-expanded", String(isOpen));
+      };
+      document.addEventListener("click", (event) => {
+        if (
+          window.innerWidth <= 760 &&
+          $("sidebar").classList.contains("open") &&
+          !$("sidebar").contains(event.target) &&
+          event.target !== $("hamb")
+        ) {
+          $("sidebar").classList.remove("open");
+          $("hamb").setAttribute("aria-expanded", "false");
+        }
+      });
+
+      // Initialize all rendered sections and saved browser state.
+      $("search").value = db.filters.search || "";
+      $("type").value = db.filters.type || "All types";
+      $("levelFilter").value = db.filters.level || "All levels";
+      $("sort").value = db.filters.sort || "match";
+      renderOpps();
+      renderHome();
+      renderJourney();
+      renderHomeTasks();
+      fillSelect();
+      loadProfile();
+      stats();
+      if (db.mode) $("modeToggle").textContent = "◉ First-Generation Mode: ON";
+    </script>
+  </body>
+</html>

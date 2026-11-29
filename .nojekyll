@@ -1,0 +1,10 @@
+# GitHub Pages static-site marker.
+# This file tells GitHub Pages not to run Jekyll processing.
+# It allows the root index.html to be served exactly as uploaded.
+# It also permits underscore-prefixed directories and asset names.
+# No configuration, HTML, or executable content is required in this file.
+# Keep this file at the published root, not inside a subdirectory.
+# GitHub Pages recognizes the file by name even if the content is empty.
+# Lines in this file are documentation only; the file's presence is the trigger.
+# Do not rename this file or change it to .nojekyll.txt.
+# Do not remove this file for plain static HTML deployments.    
