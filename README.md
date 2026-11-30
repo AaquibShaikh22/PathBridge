@@ -275,9 +275,6 @@ Contributions, bug reports, and feature requests are welcome.
 4. Open a pull request or issue with a clear description and screenshots where
    useful.
 
-## License
-
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
 
 ## Project Structure
 
