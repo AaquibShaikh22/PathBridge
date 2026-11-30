@@ -1,4 +1,4 @@
-# PathBridge AI - Hackathon Submission Template
+# PathBridge AI - Hackathon Submission Template.
 
 ## Project Summary
 
