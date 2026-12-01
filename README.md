@@ -1,4 +1,4 @@
-# PathBridge AI
+# PathBridge AI.
 
 PathBridge AI is an opportunity-success workspace for students. It helps
 users discover verified opportunities, analyze readiness gaps, understand
