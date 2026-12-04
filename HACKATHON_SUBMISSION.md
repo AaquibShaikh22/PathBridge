@@ -1,6 +1,6 @@
 # PathBridge AI - Hackathon Submission Template.
 
-## Project Summary
+## Project Summary.
 
 PathBridge AI is an account-based opportunity-success workspace.
 It helps students discover verified opportunities, analyze readiness, decode
