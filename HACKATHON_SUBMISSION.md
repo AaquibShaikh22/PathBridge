@@ -7,7 +7,7 @@ It helps students discover verified opportunities, analyze readiness, decode
 application notices, recognize scam indicators, track applications, and prepare
 requests for human support.
 
-## Problem
+## Problem 
 
 Students can struggle to find opportunities, interpret eligibility rules,
 assemble documents, evaluate suspicious offers, and access trusted guidance.
